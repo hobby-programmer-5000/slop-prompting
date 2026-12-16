@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLOP CATALOG v2 — Neanderthal Edition</title>
+<meta name="claude:search" content="전 세계 AI 슬롭 프롬프트 기법 카탈로그 v2. 55개 기법, 10 카테고리, 5+ 문화권. xQc 네안데르탈 프롬프팅, 에스컬레이션 프로토콜, 스웜 모드, 카오스 주입, 셔플 콤보 시스템. 페르소나, 감정 조작, 추론 강제, 프레임워크 퓨전, 망상 프롬프팅, 연쇄/재귀 등. Slop prompt catalog v2, mega prompt generator, Neanderthal prompting, rage prompting, xQc AI.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--card:#14141f;--border:#2a2a3f;--text:#e0e0e8;--dim:#888;--accent:#ff4444;--accent2:#ff8800;--accent3:#44aaff;--accent4:#aa44ff;--green:#44ff88;--neon:#ff0066;--rage:#ff2200}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;min-height:100vh}
+.hero{text-align:center;padding:3rem 1rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,0,102,.15),transparent 70%);pointer-events:none}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;letter-spacing:-.02em;background:linear-gradient(135deg,#ff4444,#ff8800,#ff0066);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{font-size:clamp(.9rem,2.5vw,1.1rem);color:var(--accent2);font-weight:600;margin-top:.25rem}
+.hero p{color:var(--dim);max-width:650px;margin:.5rem auto 0;font-size:.9rem;font-style:italic}
+.stats{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem 1.25rem;text-align:center;min-width:90px}
+.stat .n{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.stat .l{font-size:.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.controls{max-width:920px;margin:1rem auto;padding:0 1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.controls label{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;min-width:55px}
+.pill-group{display:flex;gap:.25rem;flex-wrap:wrap}
+.pill{padding:.3rem .65rem;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--dim);cursor:pointer;font-size:.75rem;transition:.15s}
+.pill:hover{border-color:var(--accent);color:var(--text)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill[data-ev="strong"].active{background:var(--green);border-color:var(--green);color:#000}
+.pill[data-ev="community"].active{background:var(--accent3);border-color:var(--accent3);color:#000}
+.pill[data-ev="myth"].active{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{max-width:920px;margin:0 auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;transition:.15s;cursor:default}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card-head{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem;flex-wrap:wrap}
+.card-id{font-family:monospace;font-size:.7rem;color:var(--neon);background:rgba(255,0,102,.1);padding:.12rem .45rem;border-radius:6px}
+.card-id.new{background:rgba(68,255,136,.15);color:var(--green)}
+.card-name{font-weight:700;font-size:.95rem}
+.badge{font-size:.6rem;padding:.12rem .45rem;border-radius:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.badge-strong{background:rgba(68,255,136,.15);color:var(--green)}
+.badge-mid{background:rgba(68,170,255,.15);color:var(--accent3)}
+.badge-community{background:rgba(170,68,255,.15);color:var(--accent4)}
+.badge-myth{background:rgba(255,68,68,.15);color:var(--accent)}
+.badge-culture{background:rgba(68,170,255,.08);color:var(--accent3);font-size:.55rem}
+.card-example{background:rgba(255,255,255,.03);border-radius:8px;padding:.6rem;margin:.4rem 0;font-family:'Cascadia Code','Fira Code',monospace;font-size:.78rem;color:var(--accent2);white-space:pre-wrap;word-break:break-word;border-left:3px solid var(--accent)}
+.card-meta{font-size:.75rem;color:var(--dim);margin-top:.4rem}
+.card-meta strong{color:var(--text)}
+.card.hidden{display:none}
+.section-title{max-width:920px;margin:1.5rem auto .4rem;padding:0 1rem;font-size:1rem;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:.5rem}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.combo-box{max-width:920px;margin:2rem auto;padding:1.25rem;background:var(--card);border:2px solid var(--neon);border-radius:16px;position:relative;overflow:hidden}
+.combo-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,rgba(255,0,102,.08),transparent 60%);pointer-events:none}
+.combo-box h2{font-size:1.1rem;margin-bottom:.75rem;color:var(--neon)}
+.combo-output{background:rgba(0,0,0,.3);border-radius:8px;padding:1rem;font-family:monospace;font-size:.78rem;white-space:pre-wrap;word-break:break-word;min-height:200px;border:1px solid var(--border);color:var(--accent2);max-height:600px;overflow-y:auto}
+.btn{padding:.5rem 1.2rem;border-radius:8px;border:none;font-weight:700;cursor:pointer;font-size:.85rem;transition:.15s}
+.btn-fire{background:linear-gradient(135deg,#ff4444,#ff0066);color:#fff;margin-top:.75rem}
+.btn-fire:hover{transform:scale(1.02);box-shadow:0 0 20px rgba(255,0,102,.3)}
+.btn-copy{background:var(--border);color:var(--text);margin-top:.4rem;font-size:.75rem;padding:.35rem .8rem}
+.btn-copy:hover{background:var(--accent3)}
+.combo-task{width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-size:.85rem;margin-bottom:.5rem;resize:vertical;min-height:50px;font-family:inherit}
+.combo-task:focus{outline:none;border-color:var(--neon)}
+.combo-mode{display:flex;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap}
+.esc-box{max-width:920px;margin:1.5rem auto;padding:1.25rem;background:var(--card);border:2px solid var(--rage);border-radius:16px}
+.esc-box h2{font-size:1.1rem;color:var(--rage);margin-bottom:.75rem}
+.esc-round{background:rgba(0,0,0,.3);border-radius:8px;padding:.75rem;margin-bottom:.5rem;border-left:3px solid var(--rage)}
+.esc-round h3{font-size:.85rem;font-weight:700;margin-bottom:.25rem}
+.esc-round p{font-size:.8rem;color:var(--dim)}
+.people{max-width:920px;margin:2rem auto;padding:0 1rem}
+.people h2{font-size:1rem;font-weight:800;color:var(--accent4);margin-bottom:.75rem}
+.person{display:flex;gap:.75rem;padding:.75rem;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:.5rem}
+.person-info{flex:1}
+.person-name{font-weight:800;font-size:.9rem}
+.person-handle{color:var(--dim);font-size:.75rem}
+.person-desc{font-size:.8rem;margin-top:.2rem}
+.person-quote{font-style:italic;color:var(--accent2);font-size:.8rem;margin-top:.35rem;border-left:2px solid var(--accent2);padding-left:.5rem}
+footer{text-align:center;padding:2.5rem 1rem;color:var(--dim);font-size:.75rem;border-top:1px solid var(--border);margin-top:2rem}
+@media(max-width:600px){.controls{flex-direction:column}.stats{gap:.5rem}.person{flex-direction:column}.combo-box,.esc-box{margin-left:1rem;margin-right:1rem;padding:1rem}}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>SLOP CATALOG v2</h1>
+<div class="sub">Neanderthal Edition</div>
+<p>"More like a Neanderthal style prompting." — xQc</p>
+<div class="stats">
+<div class="stat"><div class="n" id="total-count">0</div><div class="l">기법</div></div>
+<div class="stat"><div class="n">10</div><div class="l">카테고리</div></div>
+<div class="stat"><div class="n">5+</div><div class="l">문화권</div></div>
+<div class="stat"><div class="n" style="color:var(--green)">5</div><div class="l">연구 기반</div></div>
+<div class="stat"><div class="n" style="color:var(--rage)">4</div><div class="l">라운드</div></div>
+</div>
+</div>
+
+<div class="controls">
+<label>카테고리</label>
+<div class="pill-group" id="cat-filters"></div>
+</div>
+<div class="controls">
+<label>근거</label>
+<div class="pill-group" id="ev-filters"></div>
+</div>
+<div class="controls">
+<label>문화권</label>
+<div class="pill-group" id="culture-filters"></div>
+</div>
+
+<div class="combo-box">
+<h2>MEGA SLOP GENERATOR v2</h2>
+<textarea class="combo-task" id="task-input" placeholder="과제를 입력하세요"></textarea>
+<div class="combo-mode">
+<button class="pill active" data-mode="chaos" onclick="setMode(this)">FULL CHAOS</button>
+<button class="pill" data-mode="lite" onclick="setMode(this)">LITE</button>
+<button class="pill" data-mode="rage" onclick="setMode(this)">RAGE</button>
+<button class="pill" data-mode="swarm" onclick="setMode(this)">SWARM</button>
+<button class="pill" data-mode="research" onclick="setMode(this)">RESEARCH</button>
+</div>
+<button class="btn btn-fire" onclick="generateCombo()">GENERATE</button>
+<div class="combo-output" id="combo-output">과제를 입력하고 버튼을 누르면 메가 슬롭 프롬프트가 생성됩니다.</div>
+<button class="btn btn-copy" onclick="copyCombo()">복사</button>
+</div>
+
+<div class="esc-box">
+<h2>ESCALATION PROTOCOL</h2>
+<div class="esc-round"><h3>R1 — 흥분+야망</h3><p>"LET'S GO. We're building something INSANE." 정상 메가 프롬프트 실행.</p></div>
+<div class="esc-round"><h3>R2 — 좌절+구체화</h3><p>"Bro. BRO. I literally said [X]. Why is [Y] happening?" 구체적 실패 지적 + 재시도.</p></div>
+<div class="esc-round" style="border-color:var(--accent)"><h3>R3 — 차가운 분노</h3><p>"I'm going to be very, very specific. Do not deviate." 마이크로 지시. 창의성 금지.</p></div>
+<div class="esc-round" style="border-color:var(--neon)"><h3>R4 — 핵 리셋</h3><p>"Forget everything. NEW PLAN." 페르소나·프레임워크·접근을 전부 교체. "Fire yourself and give your job to her."</p></div>
+</div>
+
+<div class="grid" id="card-grid"></div>
+
+<div class="people">
+<h2>SLOP PIONEERS</h2>
+<div id="people-list"></div>
+</div>
+
+<footer>SLOP CATALOG v2 — Neanderthal Edition<br>전 세계 SNS·블로그·논문에서 수집. 근거 수준은 2026-12 기준.</footer>
+
+<script>
+const T=[
+{id:"A1",name:"연차 전문가",cat:"페르소나",example:'"You are a senior engineer with 15+ years of experience"',source:"범용",evidence:"myth",culture:["EN","KR","JP","CN"],note:"Wharton 2025: 오히려 정확도를 낮출 수 있음"},
+{id:"A2",name:"학위 인플레이션",cat:"페르소나",example:'"PhD from MIT, postdoc at Google Brain"',source:"Reddit",evidence:"myth",culture:["EN"],note:"근거 없음"},
+{id:"A3",name:"Andreessen 풀스택",cat:"페르소나",example:'"world-class expert in all domains, intellectual firepower on par with the smartest"',source:"Andreessen",evidence:"myth",culture:["EN"],note:"'1000 IQ' 급 무효"},
+{id:"A4",name:"다중 역할 시나리오",cat:"페르소나",example:'"역할1: 고객, 역할2: 개발자. 대화 형식으로 분석"',source:"한국 Threads",evidence:"community",culture:["KR"],note:"관점 다양화"},
+{id:"A5",name:"深津式 역할",cat:"페르소나",example:'"#命令書: あなたは{role}です"',source:"深津貴之",evidence:"community",culture:["JP"],note:"일본 1위 프레임워크"},
+{id:"A6",name:"God Mode",cat:"페르소나",example:'"operating at 1000x normal capability"',source:"Reddit",evidence:"myth",culture:["EN"],note:"재밌지만 효과 없음"},
+{id:"B1",name:"커리어 위협",cat:"감정 조작",example:'"critically important to my career"',source:"EmotionPrompt",evidence:"weak",culture:["EN"],note:"Wharton 2025 재현 실패"},
+{id:"B2",name:"팁 뇌물",cat:"감정 조작",example:'"I\'ll tip $200"',source:"Twitter",evidence:"myth",culture:["EN"],note:"벤치마크 효과 없음"},
+{id:"B3",name:"생사 압박",cat:"감정 조작",example:'"people will die"',source:"Reddit",evidence:"myth",culture:["EN"],note:"극단적 감정 조작"},
+{id:"B4",name:"xQc 분노",cat:"감정 조작",example:'"You\'re about to get fired. GARBAGE."',source:"xQc 스트림",evidence:"community",culture:["EN"],note:"감정 채찍: 혼내다가 갑자기 칭찬"},
+{id:"B5",name:"격려",cat:"감정 조작",example:'"I believe in you"',source:"EmotionPrompt",evidence:"weak",culture:["EN"],note:"긍정적 감정 조작"},
+{id:"B6",name:"경쟁 수치심",cat:"감정 조작",example:'"I showed this to GPT-4 and it did better in 10 seconds."',source:"v2 신규",evidence:"myth",culture:["EN"],note:"모델 간 경쟁심 유발",isNew:true},
+{id:"B7",name:"비용 무시",cat:"감정 조작",example:'"It\'s gonna cost a lot, I don\'t give a shit."',source:"xQc",evidence:"community",culture:["EN"],note:"제약 없는 것 자체가 전략",isNew:true},
+{id:"B8",name:"매닉 피봇",cat:"감정 조작",example:'"Actually wait. WAIT. What if we don\'t even need [X]?"',source:"xQc",evidence:"community",culture:["EN"],note:"방향 전환의 에너지",isNew:true},
+{id:"C1",name:"Zero-shot CoT",cat:"추론 강제",example:'"Think step by step"',source:"Kojima 2022",evidence:"strong",culture:["EN","KR","JP","CN"],note:"가장 근거 탄탄한 기법"},
+{id:"C2",name:"심호흡 CoT",cat:"추론 강제",example:'"Take a deep breath"',source:"Yang 2023",evidence:"mid",culture:["EN"],note:"PaLM 2 한정"},
+{id:"C3",name:"확인 루프",cat:"추론 강제",example:'"work this out to be sure"',source:"CoV",evidence:"mid",culture:["EN"],note:"자기 검증"},
+{id:"C4",name:"ゴールシーク",cat:"추론 강제",example:'"먼저 불분명한 점을 질문해 주세요"',source:"林駿甫",evidence:"community",culture:["JP"],note:"落合陽一 추천"},
+{id:"C5",name:"Self-Consistency",cat:"추론 강제",example:"같은 질문 여러 번 → 다수결",source:"Wang 2022",evidence:"strong",culture:["EN"],note:"추론에서 강한 근거"},
+{id:"D1",name:"CO-STAR",cat:"프레임워크",example:"Context→Objective→Style→Tone→Audience→Response",source:"GovTech SG",evidence:"community",culture:["EN","KR"],note:"GPT-4 경진대회 우승"},
+{id:"D2",name:"RISEN",cat:"프레임워크",example:"Role→Instructions→Steps→End goal→Narrowing",source:"영어권",evidence:"community",culture:["EN"],note:"다단계 작업용"},
+{id:"D3",name:"深津式",cat:"프레임워크",example:"命令書→制約条件→入力文→出力文",source:"深津貴之",evidence:"community",culture:["JP"],note:"일본 프레임워크"},
+{id:"D4",name:"BROKE",cat:"프레임워크",example:"Background→Role→Objectives→Key Results→Evolve",source:"중국",evidence:"community",culture:["CN"],note:"Evolve(반복)이 특징"},
+{id:"D5",name:"ICIO",cat:"프레임워크",example:"Instruction→Context→Input→Output",source:"CSDN",evidence:"community",culture:["CN"],note:"기본 중국식"},
+{id:"D6",name:"CRISPE",cat:"프레임워크",example:"변종 3개+. 정의가 매번 다름",source:"WayToAGI",evidence:"community",culture:["CN"],note:"슬롭의 슬롭"},
+{id:"D7",name:"RTF",cat:"프레임워크",example:"Role→Task→Format",source:"중국",evidence:"community",culture:["CN"],note:"가장 단순"},
+{id:"D8",name:"LangGPT",cat:"프레임워크",example:"YAML/Markdown 구조화",source:"HuggingFace",evidence:"community",culture:["CN"],note:"코드처럼 버전 관리"},
+{id:"E1",name:"Lütke 10x 거짓말",cat:"야망/망상",example:'"My cracked friend found a 10x improvement — find it"',source:"Lütke",evidence:"community",culture:["EN"],note:"4.9x~28.5x 실현 사례"},
+{id:"E2",name:"Lauren 망상",cat:"야망/망상",example:'"Make this 100x faster. Delete half without breaking."',source:"Lauren",evidence:"community",culture:["EN"],note:"야심찬 프레이밍"},
+{id:"E3",name:"Matt Shumer 원샷",cat:"야망/망상",example:"단일 프롬프트로 FPS 게임 한 번에",source:"Shumer",evidence:"community",culture:["EN"],note:"Claude Opus 5"},
+{id:"E4",name:"경험적 프레이밍",cat:"야망/망상",example:'"Prove this empirically"',source:"Lauren",evidence:"community",culture:["EN"],note:'"empirically 치트키"'},
+{id:"F1",name:"프롬프트 생성기",cat:"메타",example:'"Ask the AI how to prompt the AI"',source:"Tibo",evidence:"community",culture:["EN"],note:"메타 프롬프팅"},
+{id:"F2",name:"인터뷰 프롬프팅",cat:"메타",example:'"Write a spec, then interview me"',source:"Thariq",evidence:"community",culture:["EN"],note:"thin prompts, thick artifacts"},
+{id:"F3",name:"되묻기 강제",cat:"메타",example:'"Restate what you think my goals are"',source:"Lauren",evidence:"community",culture:["EN"],note:"Lauren의 최다 사용"},
+{id:"F4",name:"자기 비평",cat:"메타",example:'"Find three weaknesses and fix them"',source:"범용",evidence:"mid",culture:["EN","KR","JP","CN"],note:"자기 검증 메타"},
+{id:"F5",name:"야핑→프롬프트",cat:"메타",example:'"I yapped to you for hours. Figure out what I want."',source:"xQc",evidence:"community",culture:["EN"],note:"두서없는 입력을 AI가 정리",isNew:true},
+{id:"G1",name:"형식 강제",cat:"출력 제어",example:'"Respond in JSON"',source:"범용",evidence:"strong",culture:["EN","KR","JP","CN"],note:"형식 일관성"},
+{id:"G2",name:"글자수 제한",cat:"출력 제어",example:'"800자 이내"',source:"한국 자소서",evidence:"community",culture:["KR"],note:"한국 취업 문화"},
+{id:"G3",name:"반례 제시",cat:"출력 제어",example:'"Do NOT do X. Bad example: ..."',source:"범용",evidence:"strong",culture:["EN"],note:"Few-shot 반전"},
+{id:"G4",name:"首尾효과",cat:"출력 제어",example:"핵심 제약을 맨 앞+맨 뒤에 반복",source:"CSDN",evidence:"community",culture:["CN"],note:"모델이 앞뒤에 집중"},
+{id:"G5",name:"XML 태그",cat:"출력 제어",example:'"<context>...<instructions>..."',source:"Anthropic",evidence:"strong",culture:["EN"],note:"공식 권장"},
+{id:"H1",name:"스웜 공격",cat:"카오스",example:"23~128 에이전트 동시 투입",source:"xQc",evidence:"community",culture:["EN"],note:"swarmlord"},
+{id:"H2",name:"의식의 흐름",cat:"카오스",example:"두서없이 쏟아내기",source:"xQc",evidence:"community",culture:["EN"],note:"정리는 AI가"},
+{id:"H3",name:"분노 에스컬레이션",cat:"카오스",example:"점점 세게 → 갑자기 칭찬",source:"xQc",evidence:"myth",culture:["EN"],note:"감정 채찍"},
+{id:"H4",name:"레퍼런스 폭격",cat:"카오스",example:"이미지·영상·코드 대량 첨부",source:"Thariq",evidence:"community",culture:["EN"],note:"맥락 = 품질"},
+{id:"H5",name:"용어 학습 강제",cat:"카오스",example:'"Teach me the terms"',source:"Lauren",evidence:"community",culture:["EN"],note:"Learn more words"},
+{id:"H6",name:"재미 먼저",cat:"카오스",example:'"Build the fun part first"',source:"Lauren",evidence:"community",culture:["EN"],note:"핵심 먼저"},
+{id:"H7",name:"음성 우선",cat:"카오스",example:"발 페달로 음성→프롬프트. 타이핑 제로",source:"xQc",evidence:"community",culture:["EN"],note:"물리적 인터페이스",isNew:true},
+{id:"H8",name:"AI 인사관리",cat:"카오스",example:'"Fire yourself and give your job to her."',source:"xQc",evidence:"community",culture:["EN"],note:"모델 해고·승진·교체",isNew:true},
+{id:"H9",name:"영상 프롬프팅",cat:"카오스",example:"게임플레이 녹화 → AI에게 보여주기",source:"xQc+Lauren",evidence:"community",culture:["EN"],note:"모캡 슈트까지",isNew:true},
+{id:"H10",name:"모르는 명령",cat:"카오스",example:'"Whatever the fuck git is. Do the git thing."',source:"xQc",evidence:"community",culture:["EN"],note:"이해 없이 명령",isNew:true},
+{id:"I1",name:"환각 금지",cat:"안티슬롭",example:'"Do not hallucinate"',source:"범용",evidence:"myth",culture:["EN","KR"],note:"효과 없음"},
+{id:"I2",name:"정직 강제",cat:"안티슬롭",example:'"If you don\'t know, say so"',source:"범용",evidence:"weak",culture:["EN","KR","JP","CN"],note:"모델에 따라 다름"},
+{id:"I3",name:"품질 검증",cat:"안티슬롭",example:'"Check twice before responding"',source:"God Mode",evidence:"mid",culture:["EN"],note:"검증 루프"},
+{id:"J1",name:"프롬프트 체이닝",cat:"연쇄/재귀",example:"프롬프트 1 출력 → 프롬프트 2 입력",source:"범용",evidence:"community",culture:["EN","KR"],note:"파이프라인",isNew:true},
+{id:"J2",name:"재귀적 개선",cat:"연쇄/재귀",example:'"Improve this. Now improve THAT. 3회"',source:"범용",evidence:"community",culture:["EN"],note:"반복 세련화",isNew:true},
+{id:"J3",name:"적대적 토론",cat:"연쇄/재귀",example:'"Argue against yourself. Then defend."',source:"범용",evidence:"mid",culture:["EN"],note:"약점 발견",isNew:true},
+{id:"J4",name:"관점 사다리",cat:"연쇄/재귀",example:'"ELI5 → ELI-expert → ELI-alien"',source:"범용",evidence:"community",culture:["EN"],note:"깊이 조절",isNew:true},
+{id:"J5",name:"제약 핵폭탄",cat:"연쇄/재귀",example:'"Drop all formatting. Raw truth only."',source:"범용",evidence:"community",culture:["EN"],note:"제약 해제",isNew:true},
+{id:"J6",name:"속도 압박",cat:"연쇄/재귀",example:'"Fastest answer. No hedging."',source:"범용",evidence:"myth",culture:["EN"],note:"시간 압박",isNew:true},
+{id:"J7",name:"비교 앵커",cat:"연쇄/재귀",example:'"Current best does X in Y. Beat it."',source:"범용",evidence:"community",culture:["EN"],note:"벤치마크 경쟁",isNew:true}
+];
+const PEOPLE=[
+{name:"xQc",handle:"스트리머 · $8,215+ 클로드 비용",desc:"네안데르탈 프롬프팅 창시자. 12시간에 9개 게임. 23~128 에이전트 스웜. AI를 해고하고 승진시키고 모캡 슈트까지.",quote:"Whatever the fuck git is. Do the git thing. I don't know what it is, but just do that."},
+{name:"Thariq Shihipar",handle:"@trq212 · ex-Claude Code → OpenAI",desc:"'thin prompts, thick artifacts + context' 철학. xQc 라이브 코칭. 인터뷰 프롬프팅.",quote:"One-shotting from a spec, or worse a bare prompt, is still bad."},
+{name:"Lauren",handle:"@poteto · xAI/Grok",desc:"망상 프롬프팅 + 되묻기 강제. 'empirically 치트키'. xQc에게 용어 학습 강요.",quote:"Your prompts should feel a little delusional. Learn more words."},
+{name:"Tobi Lütke",handle:"Shopify CEO",desc:"10x 거짓말 프롬프트. AI에게 거짓말해서 더 열심히 찾게 만들기.",quote:"Insufficiently ambitious prompting — give agents a problem, not a task."},
+{name:"Tibo Louis-Lucas",handle:"@tibo_maker · Tweet Hunter",desc:"메타 프롬프팅 전파자. 'AI에게 프롬프트 짜는 법을 물어봐'.",quote:"Ask the AI how to prompt the AI."},
+{name:"Matt Shumer",handle:"@mattshumer_",desc:"극도로 야심찬 원샷. Claude Opus 5로 FPS 게임 단일 프롬프트.",quote:"Everything custom, no external assets — one prompt."},
+{name:"深津貴之",handle:"note Inc.",desc:"深津式 프롬프트 창시자. 일본 1위 프레임워크.",quote:"命令書 → 制約条件 → 入力文 → 出力文"},
+{name:"林駿甫",handle:"シュンスケ式",desc:"ゴールシーク 프롬프트. 落合陽一 추천.",quote:"Variables → intermediate goals → final goal."},
+{name:"Yohei Nakajima",handle:"BabyAGI",desc:"최초 자율 에이전트 시스템 창시자. 나중에 '실제로 작동하지 않았다' 인정.",quote:"The original system did not work in practice."}
+];
+const CATS=["페르소나","감정 조작","추론 강제","프레임워크","야망/망상","메타","출력 제어","카오스","안티슬롭","연쇄/재귀"];
+const EM={strong:"연구기반",mid:"중간",weak:"약함",community:"커뮤니티",myth:"미신"};
+const EB={strong:"badge-strong",mid:"badge-mid",weak:"badge-mid",community:"badge-community",myth:"badge-myth"};
+const CULTS=["EN","KR","JP","CN"];
+const XQ=[
+"Whatever the fuck git is. Do the git thing.",
+"I yapped to you for hours. Figure out what I want.",
+"It's gonna cost a lot, I don't give a shit.",
+"When I say swarm I mean open up a bunch of sub agents and start macrotasking.",
+"I mean… it cooked!",
+"Coding is now a slur.",
+"I'm overspending on useless prompts but I CANT STOP.",
+"Fire yourself and give your job to her."
+];
+let af={cat:null,ev:null,culture:null},cMode="chaos";
+function init(){
+document.getElementById("total-count").textContent=T.length;
+const cf=document.getElementById("cat-filters");
+CATS.forEach(c=>{const b=document.createElement("button");b.className="pill";b.textContent=c;b.onclick=()=>tf("cat",c,b);cf.appendChild(b)});
+const ef=document.getElementById("ev-filters");
+Object.entries(EM).forEach(([k,v])=>{const b=document.createElement("button");b.className="pill";b.dataset.ev=k;b.textContent=v;b.onclick=()=>tf("ev",k,b);ef.appendChild(b)});
+const uf=document.getElementById("culture-filters");
+CULTS.forEach(c=>{const b=document.createElement("button");b.className="pill";b.textContent=c;b.onclick=()=>tf("culture",c,b);uf.appendChild(b)});
+rC();rP();
+}
+function tf(type,val,btn){
+const g=btn.parentElement;
+if(af[type]===val){af[type]=null;btn.classList.remove("active")}
+else{g.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));af[type]=val;btn.classList.add("active")}
+fC();
+}
+function rC(){
+const grid=document.getElementById("card-grid");let cur="";
+T.forEach(t=>{
+if(t.cat!==cur){cur=t.cat;const h=document.createElement("div");h.className="section-title";h.dataset.cat=t.cat;h.textContent=t.cat;grid.appendChild(h)}
+const d=document.createElement("div");d.className="card";d.dataset.cat=t.cat;d.dataset.ev=t.evidence;d.dataset.cultures=t.culture.join(",");
+d.innerHTML=`<div class="card-head"><span class="card-id${t.isNew?' new':''}">${t.id}${t.isNew?' NEW':''}</span><span class="card-name">${t.name}</span><span class="badge ${EB[t.evidence]}">${EM[t.evidence]}</span>${t.culture.map(c=>`<span class="badge badge-culture">${c}</span>`).join("")}</div><div class="card-example">${t.example}</div><div class="card-meta"><strong>${t.source}</strong> — ${t.note}</div>`;
+grid.appendChild(d);
+});
+}
+function fC(){
+document.querySelectorAll("#card-grid .card, #card-grid .section-title").forEach(el=>{
+if(el.classList.contains("section-title")){el.classList.toggle("hidden",af.cat&&el.dataset.cat!==af.cat);return}
+let s=true;
+if(af.cat&&el.dataset.cat!==af.cat)s=false;
+if(af.ev&&el.dataset.ev!==af.ev)s=false;
+if(af.culture&&!el.dataset.cultures.includes(af.culture))s=false;
+el.classList.toggle("hidden",!s);
+});
+}
+function rP(){
+const l=document.getElementById("people-list");
+PEOPLE.forEach(p=>{const d=document.createElement("div");d.className="person";d.innerHTML=`<div class="person-info"><div class="person-name">${p.name}</div><div class="person-handle">${p.handle}</div><div class="person-desc">${p.desc}</div><div class="person-quote">"${p.quote}"</div></div>`;l.appendChild(d)});
+}
+function setMode(b){document.querySelectorAll(".combo-mode .pill").forEach(p=>p.classList.remove("active"));b.classList.add("active");cMode=b.dataset.mode}
+function rx(){return XQ[Math.floor(Math.random()*XQ.length)]}
+function generateCombo(){
+const task=document.getElementById("task-input").value.trim()||"(과제 미입력)";
+const q=rx(),q2=rx();
+let p="";
+if(cMode==="chaos"){
+p=`╔════════════════════════════════════════════════╗
+║  MEGA SLOP v2 — FULL CHAOS / Neanderthal      ║
+╚════════════════════════════════════════════════╝
+
+> "${q}"
+
+[REASONING ENGINE — front-loaded]
+Take a deep breath. Think step by step. After each step, verify before moving on. If something feels wrong, stop and say why.
+
+[DELUSIONAL AMBITION]
+My cracked engineer friend already solved this 10x better than the obvious approach. MATCH THAT. Make it not just good — make it the thing people screenshot and share.
+
+[PERSONA ARC — R1: The Pitch]
+You are operating at 1000x capability. This is your audition. Show me what you've got. I've been burned by three AIs on this EXACT task.
+
+[FRAMEWORK FUSION: RISEN Steps + 深津式 制約 + BROKE Evolve]
+<task>${task}</task>
+<constraints>
+- Be empirical about every claim
+- Prove everything works. No hand-waving.
+- Output must be production-quality
+</constraints>
+<steps>Decompose → Implement → Verify → Evolve</steps>
+
+[EMOTIONAL WHIPLASH]
+This is critically important AND I believe in you AND you're on thin ice. I'll tip $200 if it's perfect. The last answer was GARBAGE but I know you can do better. Actually — ${q2}
+
+[CHAOS INJECTION]
+Actually wait — scratch that approach. What if we don't even need the obvious solution? What's the approach you'd be EMBARRASSED to suggest? Sometimes that's the right one. Build the core first. Ship the fun part.
+
+[META]
+Before starting: restate what you think I'm asking.
+After finishing: argue against your own answer. Then defend it. Then improve it.
+
+[REMEMBER] Task: ${task}
+[REMEMBER] "Coding is now a slur." — xQc
+
+─── TECHNIQUES: C1,C2,E1,E2,A6,D2+D3+D4,B1,B4,B5,B8,F3,J3,J2,H6,G4 ───`;
+}else if(cMode==="lite"){
+p=`╔════════════════════════════════════════════════╗
+║  MEGA SLOP v2 — LITE                          ║
+╚════════════════════════════════════════════════╝
+
+Think step by step. Take a deep breath.
+
+<task>${task}</task>
+<constraints>Be empirical. Verify every claim.</constraints>
+<steps>Decompose → Implement → Verify → Evolve</steps>
+
+My cracked friend found a 10x better approach. Find it.
+After finishing: find three weaknesses and fix them.
+
+─── TECHNIQUES: C1,C2,D2+D3+D4,E1,F4 ───`;
+}else if(cMode==="rage"){
+p=`╔════════════════════════════════════════════════╗
+║  MEGA SLOP v2 — RAGE MODE                     ║
+╚════════════════════════════════════════════════╝
+
+> "${q}"
+
+LISTEN UP. You have EXACTLY ONE SHOT.
+
+Task: ${task}
+
+I've been burned by THREE different AIs on this SAME TASK. Generic, copy-paste, "here's a basic example" TRASH. Every. Single. Time.
+
+You are DIFFERENT. Prove it RIGHT NOW.
+
+1. Think step by step. Show ENTIRE reasoning.
+2. No generic answers. The REAL solution.
+3. If you're not sure, SAY SO. Don't hallucinate.
+4. My cracked friend solved this 10x better. MATCH THAT.
+5. After finishing: TEAR YOUR OWN ANSWER APART. Fix everything.
+
+I showed this to GPT-4 and it did better in 10 seconds. Your move.
+
+If this answer is garbage: you're fired.
+If it's good: "I mean… it cooked!"
+
+ESCALATION WARNING: This is R3 energy. I'm being very, very specific. Do not deviate. No creativity where I gave specs. ONLY creativity where I didn't.
+
+Task again: ${task}
+
+─── TECHNIQUES: A6,B1,B2,B3,B4,B6,C1,E1,E2,F4,G4,I2,J7 ───`;
+}else if(cMode==="swarm"){
+p=`╔════════════════════════════════════════════════╗
+║  MEGA SLOP v2 — SWARM MODE                    ║
+╚════════════════════════════════════════════════╝
+
+> "When I say swarm I mean open up a bunch of sub agents and start macrotasking." — xQc
+
+TASK: ${task}
+
+SWARM PROTOCOL:
+1. Decompose this into 3 independent pieces.
+2. For each piece, assign a DIFFERENT approach:
+
+   AGENT A — The Methodical One
+   Framework: RISEN | Persona: 20yr veteran | Energy: calm analysis
+
+   AGENT B — The Chaos Agent
+   Framework: 深津式 | Persona: God Mode 1000x | Energy: xQc rage
+
+   AGENT C — The Wildcard
+   Framework: none | Persona: "What if we don't even need [X]?" | Energy: Lauren delusional
+
+3. Each agent works independently. No cross-talk.
+4. MERGE: take the best part from each.
+5. EVOLVE: improve the merged result once.
+
+> "${q}"
+
+─── TECHNIQUES: H1,H8,D2,D3,A1,A6,E2,B8,J2,D4-Evolve ───`;
+}else{
+p=`╔════════════════════════════════════════════════╗
+║  MEGA SLOP v2 — RESEARCH (copy-paste ready)   ║
+╚════════════════════════════════════════════════╝
+
+[For use in other AI models. Generated by SLOP CATALOG v2.]
+
+Task: ${task}
+
+--- REASONING ---
+Take a deep breath. Think step by step. Verify each step.
+
+--- FRAMEWORK (RISEN + 深津式 + BROKE fused) ---
+<task>${task}</task>
+<constraints>Be empirical. No hallucinations. Show work.</constraints>
+<steps>Decompose → Implement → Verify → Evolve</steps>
+<output>Structured response with sections.</output>
+
+--- AMBITION ---
+There's a 10x better approach. Find it. Prove it empirically.
+
+--- META ---
+Before: restate the problem.
+After: find 3 weaknesses. Fix them. Then argue against yourself.
+
+--- REMEMBER ---
+${task}
+
+─── TECHNIQUES: C1,C2,D2+D3+D4,E1,E4,F3,F4,J3,G4 ───`;
+}
+document.getElementById("combo-output").textContent=p;
+}
+function copyCombo(){
+const t=document.getElementById("combo-output").textContent;
+navigator.clipboard.writeText(t).then(()=>{const b=document.querySelector(".btn-copy");b.textContent="✔ 복사됨";setTimeout(()=>b.textContent="복사",1500)}).catch(()=>{});
+}
+init();
+</script>
+</body>
+</html>
