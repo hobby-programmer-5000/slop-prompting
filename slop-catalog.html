@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SLOP CATALOG v2 — Neanderthal Edition</title>
-<meta name="claude:search" content="전 세계 AI 슬롭 프롬프트 기법 카탈로그 v2. 55개 기법, 10 카테고리, 5+ 문화권. xQc 네안데르탈 프롬프팅, 에스컬레이션 프로토콜, 스웜 모드, 카오스 주입, 셔플 콤보 시스템. 페르소나, 감정 조작, 추론 강제, 프레임워크 퓨전, 망상 프롬프팅, 연쇄/재귀 등. Slop prompt catalog v2, mega prompt generator, Neanderthal prompting, rage prompting, xQc AI.">
+<meta name="claude:search" content="전 세계 AI 슬롭 프롬프트 기법 카탈로그 v2. 68개 기법, 11 카테고리, 5+ 문화권. xQc 네안데르탈 프롬프팅, 에스컬레이션 프로토콜, 스웜 모드, 카오스 주입, 셔플 콤보 시스템. 페르소나, 감정 조작, 추론 강제, 프레임워크 퓨전, 망상 프롬프팅, 연쇄/재귀 등. Slop prompt catalog v2, mega prompt generator, Neanderthal prompting, rage prompting, xQc AI, notepad 7 lines.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0a0a0f;--card:#14141f;--border:#2a2a3f;--text:#e0e0e8;--dim:#888;--accent:#ff4444;--accent2:#ff8800;--accent3:#44aaff;--accent4:#aa44ff;--green:#44ff88;--neon:#ff0066;--rage:#ff2200}
@@ -82,7 +82,7 @@ footer{text-align:center;padding:2.5rem 1rem;color:var(--dim);font-size:.75rem;b
 <p>"More like a Neanderthal style prompting." — xQc</p>
 <div class="stats">
 <div class="stat"><div class="n" id="total-count">0</div><div class="l">기법</div></div>
-<div class="stat"><div class="n">10</div><div class="l">카테고리</div></div>
+<div class="stat"><div class="n">11</div><div class="l">카테고리</div></div>
 <div class="stat"><div class="n">5+</div><div class="l">문화권</div></div>
 <div class="stat"><div class="n" style="color:var(--green)">5</div><div class="l">연구 기반</div></div>
 <div class="stat"><div class="n" style="color:var(--rage)">4</div><div class="l">라운드</div></div>
@@ -196,12 +196,19 @@ const T=[
 {id:"J4",name:"관점 사다리",cat:"연쇄/재귀",example:'"ELI5 → ELI-expert → ELI-alien"',source:"범용",evidence:"community",culture:["EN"],note:"깊이 조절",isNew:true},
 {id:"J5",name:"제약 핵폭탄",cat:"연쇄/재귀",example:'"Drop all formatting. Raw truth only."',source:"범용",evidence:"community",culture:["EN"],note:"제약 해제",isNew:true},
 {id:"J6",name:"속도 압박",cat:"연쇄/재귀",example:'"Fastest answer. No hedging."',source:"범용",evidence:"myth",culture:["EN"],note:"시간 압박",isNew:true},
-{id:"J7",name:"비교 앵커",cat:"연쇄/재귀",example:'"Current best does X in Y. Beat it."',source:"범용",evidence:"community",culture:["EN"],note:"벤치마크 경쟁",isNew:true}
+{id:"J7",name:"비교 앵커",cat:"연쇄/재귀",example:'"Current best does X in Y. Beat it."',source:"범용",evidence:"community",culture:["EN"],note:"벤치마크 경쟁",isNew:true},
+{id:"K1",name:"조절판 내장",cat:"xQc 7줄",example:'"Build debug controls inside the output — sliders, toggles, knobs I can adjust in real time"',source:"Lauren",evidence:"community",culture:["EN"],note:"결과물 안에 조절 UI 내장",isNew:true},
+{id:"K2",name:"바이블 작업 공간",cat:"xQc 7줄",example:'"Create a workspace bible: a master doc every new session reads first"',source:"Thariq",evidence:"community",culture:["EN"],note:"새 세션마다 읽는 마스터 문서",isNew:true},
+{id:"K3",name:"비교 판",cat:"xQc 7줄",example:'"Show me 4 options side by side so I can point at the one I like"',source:"Thariq",evidence:"community",culture:["EN"],note:"시각적으로 비교·선택",isNew:true},
+{id:"K4",name:"참고 자료 선행",cat:"xQc 7줄",example:'"Before you create anything — here are 5 reference images of what I want it to look like"',source:"xQc 깨달음",evidence:"community",culture:["EN"],note:"만들기 전에 닮은 예시 먼저 (↔H4)",isNew:true},
+{id:"K5",name:"시험판 다섯 개",cat:"xQc 7줄",example:'"Build 5 rough prototypes instead of 1 polished one"',source:"Lauren",evidence:"community",culture:["EN"],note:"거친 시험판 5개 > 완성판 1개 (↔H1)",isNew:true},
+{id:"K6",name:"고침→스킬 저장",cat:"xQc 7줄",example:'"Every time I correct you, save it as a skill so you never make that mistake again"',source:"Lauren/Thariq",evidence:"community",culture:["EN"],note:"교정 → 영구 규칙화 (↔F4)",isNew:true},
+{id:"K7",name:"Is it fun?",cat:"xQc 7줄",example:'"Keep asking: is this fun? Is this useful? Would I actually use this?"',source:"Lauren",evidence:"community",culture:["EN"],note:"과정 중 계속 되묻기 (↔H6)",isNew:true}
 ];
 const PEOPLE=[
 {name:"xQc",handle:"스트리머 · $8,215+ 클로드 비용",desc:"네안데르탈 프롬프팅 창시자. 12시간에 9개 게임. 23~128 에이전트 스웜. AI를 해고하고 승진시키고 모캡 슈트까지.",quote:"Whatever the fuck git is. Do the git thing. I don't know what it is, but just do that."},
-{name:"Thariq Shihipar",handle:"@trq212 · ex-Claude Code → OpenAI",desc:"'thin prompts, thick artifacts + context' 철학. xQc 라이브 코칭. 인터뷰 프롬프팅.",quote:"One-shotting from a spec, or worse a bare prompt, is still bad."},
-{name:"Lauren",handle:"@poteto · xAI/Grok",desc:"망상 프롬프팅 + 되묻기 강제. 'empirically 치트키'. xQc에게 용어 학습 강요.",quote:"Your prompts should feel a little delusional. Learn more words."},
+{name:"Thariq Shihipar",handle:"@trq212 · ex-Claude Code → OpenAI",desc:"'thin prompts, thick artifacts + context' 철학. xQc 라이브 코칭. 인터뷰 프롬프팅. 바이블 작업 공간, 비교 판.",quote:"One-shotting from a spec, or worse a bare prompt, is still bad."},
+{name:"Lauren",handle:"@poteto · xAI/Grok",desc:"망상 프롬프팅 + 되묻기 강제. 'empirically 치트키'. 조절판 내장, 시험판 5개, 스킬 저장, 'Is it fun?'. xQc에게 용어 학습 강요.",quote:"Your prompts should feel a little delusional. Learn more words."},
 {name:"Tobi Lütke",handle:"Shopify CEO",desc:"10x 거짓말 프롬프트. AI에게 거짓말해서 더 열심히 찾게 만들기.",quote:"Insufficiently ambitious prompting — give agents a problem, not a task."},
 {name:"Tibo Louis-Lucas",handle:"@tibo_maker · Tweet Hunter",desc:"메타 프롬프팅 전파자. 'AI에게 프롬프트 짜는 법을 물어봐'.",quote:"Ask the AI how to prompt the AI."},
 {name:"Matt Shumer",handle:"@mattshumer_",desc:"극도로 야심찬 원샷. Claude Opus 5로 FPS 게임 단일 프롬프트.",quote:"Everything custom, no external assets — one prompt."},
@@ -209,7 +216,7 @@ const PEOPLE=[
 {name:"林駿甫",handle:"シュンスケ式",desc:"ゴールシーク 프롬프트. 落合陽一 추천.",quote:"Variables → intermediate goals → final goal."},
 {name:"Yohei Nakajima",handle:"BabyAGI",desc:"최초 자율 에이전트 시스템 창시자. 나중에 '실제로 작동하지 않았다' 인정.",quote:"The original system did not work in practice."}
 ];
-const CATS=["페르소나","감정 조작","추론 강제","프레임워크","야망/망상","메타","출력 제어","카오스","안티슬롭","연쇄/재귀"];
+const CATS=["페르소나","감정 조작","추론 강제","프레임워크","야망/망상","메타","출력 제어","카오스","안티슬롭","연쇄/재귀","xQc 7줄"];
 const EM={strong:"연구기반",mid:"중간",weak:"약함",community:"커뮤니티",myth:"미신"};
 const EB={strong:"badge-strong",mid:"badge-mid",weak:"badge-mid",community:"badge-community",myth:"badge-myth"};
 const CULTS=["EN","KR","JP","CN"];
@@ -221,7 +228,9 @@ const XQ=[
 "I mean… it cooked!",
 "Coding is now a slur.",
 "I'm overspending on useless prompts but I CANT STOP.",
-"Fire yourself and give your job to her."
+"Fire yourself and give your job to her.",
+"I forgot I'm making a game and I'm just sitting here having fun.",
+"Repopulate the cubicles with people who actually know what they're doing."
 ];
 let af={cat:null,ev:null,culture:null},cMode="chaos";
 function init(){

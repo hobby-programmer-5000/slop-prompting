@@ -1,6 +1,6 @@
 ---
 name: slop-prompting
-description: "xQc 네안데르탈 프롬프팅 + 전 세계 슬롭 기법 61개를 셔플·에스컬레이션·스웜으로 조합하는 메가 프롬프팅 스킬. /slop-prompting 으로 호출. 트리거: '슬롭', 'slop', '메가 프롬프트', 'mega prompt', 'xqc', '네안데르탈', '프롬프트 폭격', 'rage prompt'"
+description: "xQc 네안데르탈 프롬프팅 + 전 세계 슬롭 기법 68개를 셔플·에스컬레이션·스웜으로 조합하는 메가 프롬프팅 스킬. xQc 메모장 7줄 워크플로 포함. /slop-prompting 으로 호출. 트리거: '슬롭', 'slop', '메가 프롬프트', 'mega prompt', 'xqc', '네안데르탈', '프롬프트 폭격', 'rage prompt'"
 ---
 
 # SLOP PROMPTING v2 — Neanderthal Edition
@@ -25,7 +25,7 @@ v2는 진짜 xQc다. 감정 곡선, 에스컬레이션, 스웜, 중간에 방향
 
 ---
 
-## 1. 기법 카탈로그 (10 카테고리, 61개 기법)
+## 1. 기법 카탈로그 (11 카테고리, 68개 기법)
 
 ### CAT-A: 페르소나 스택
 
@@ -158,6 +158,32 @@ v2는 진짜 xQc다. 감정 곡선, 에스컬레이션, 스웜, 중간에 방향
 | J6 | 속도 압박 | "Fastest possible answer. No hedging." | 미신 |
 | J7 | 비교 앵커 | "Current best does X in Y time. Beat it." | 커뮤니티 |
 
+### CAT-K: xQc 메모장 7줄 *(신규 카테고리 — Promptvengers 워크플로)*
+
+xQc가 타릭(OpenAI)·로렌 탄(Grok Bot)과 통화하며 메모장에 적은 7줄. 개별 프롬프트 기법이 아니라 **AI에게 일을 맡기는 작업 환경 세팅**이다. 과제 실행 전에 이 중 해당하는 것을 먼저 깔면 메가 프롬프트의 효과가 올라간다.
+
+| ID | 기법 | 한 줄 | 출처 |
+|---|---|---|---|
+| K1 | **조절판 내장** | "Build a debug menu — press F5 to tweak gravity, speed, constants in real time." 결과물 안에 내가 직접 만질 손잡이를 같이 만들어 달라 | 로렌 탄 |
+| K2 | **바이블 작업 공간** | 아트 스타일·대본·참고자료·아이디어를 한데 모은 문서. 새 대화마다 AI가 이것부터 읽으면 매번 처음부터 설명 안 해도 된다 | 타릭 |
+| K3 | **비교 판** | AI가 만든 후보를 화면에 늘어놓고 눈으로 보며 고르는 대시보드. 말로 설명하기 어려운 결과일수록 "비교해서 고를 수 있게 보여 달라" | 타릭 |
+| K4 | **레퍼런스 선행** | 원하는 결과와 닮은 예시를 먼저 건네라. AI가 혼자 빈칸을 메울 일이 줄어든다. (→ H4 레퍼런스 폭격의 전략적 버전) | xQc 본인 |
+| K5 | **시험판 다섯 개** | 확신이 없으면 공들인 완성본 하나보다 거친 프로토타입 5개를 먼저 시켜라. 단, 모든 걸 한꺼번에 나누면 오히려 느려진다 | 로렌 탄 |
+| K6 | **고침→스킬 저장** | "Every time I correct you, save it as a skill." 같은 실수를 두 번 고칠 필요 없다. 자기만의 주문(spell)을 모으는 것 | 로렌·타릭 |
+| K7 | **Is it fun?** | 한 줄 띄워 물음표. 만드는 중간중간 "이게 정말 재미있는지?" 스스로에게 계속 물어봐라. 일이면 "이게 정말 쓸모 있는지?" | 로렌 탄 |
+
+**7줄 적용 규칙:**
+- 과제가 반복적으로 AI에게 맡기는 일이면 → K2(바이블) + K6(스킬 저장)을 먼저 세팅
+- 과제 결과물이 시각적이거나 미세 조정이 필요하면 → K1(조절판) + K3(비교 판)
+- 방향이 불명확하면 → K5(시험판) + K7(Is it fun?)
+- 항상 → K4(레퍼런스 선행): 원하는 결과와 닮은 예시부터
+
+**기존 기법과의 관계:**
+- K4 ↔ H4(레퍼런스 폭격): H4는 양으로 밀어붙이기, K4는 전략적으로 골라 주기
+- K5 ↔ H1(스웜 공격): H1은 에이전트 병렬, K5는 방향 탐색용 프로토타입
+- K7 ↔ H6(재미 먼저): H6은 순서 전략, K7은 메타 자기 점검
+- K6 ↔ F4(자기 비평): F4는 AI가 스스로 고치기, K6은 고친 걸 저장해서 재활용
+
 ---
 
 ## 2. 카오스 주입 규칙
@@ -180,6 +206,8 @@ FULL CHAOS 모드에서 메가 프롬프트에 **최소 2개** 필수:
 "I mean… it cooked!"
 "Coding is now a slur."
 "I'm overspending on useless prompts but I CANT STOP."
+"I forgot I'm making a game. Like it's a game. It has to be good."
+"Repopulate the cubicles and be full. Everything got work. Add more agents."
 ```
 
 ---
@@ -280,6 +308,8 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
 4. **이해 없이 명령해도 된다.** "Whatever the fuck git is. Do the git thing." 도구를 몰라도 의도가 명확하면 AI가 해석한다.
 5. **비용을 무시하면 창의성이 올라간다.** "I don't give a shit" = 최적화 걱정 없이 더 많이 시도.
 6. **AI를 사람처럼 관리하면 모순적으로 더 잘 작동한다.** 해고, 승진, 감정 채찍. 근거는 없지만 에너지는 진짜.
+7. **작업 환경을 먼저 깔아라.** 조절판, 바이블, 비교 판, 레퍼런스, 스킬 저장 — 프롬프트보다 먼저 세팅해야 할 것들이 있다. xQc 메모장 7줄(§1 CAT-K).
+8. **"Is it fun?" 을 계속 물어라.** 만드는 중간에 핵심 질문을 잊으면 그래픽만 멋진 쓰레기가 나온다. 일이면 "이게 정말 쓸모 있는지?"
 
 ---
 
@@ -288,6 +318,7 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
 ### 코딩
 ```
 무거운 기법: E1(10x), J7(비교 앵커), F4(자기 비평), C1(CoT)
+7줄 세팅: K1(조절판 — 단축키로 상수 조절) + K5(시험판 — 아키텍처 후보 3개)
 페르소나: "you built the original implementation and you're refactoring it"
 특수 주입: "Show me the approach you'd be EMBARRASSED to suggest at a code review — sometimes that's the right one."
 프레임워크 퓨전: RISEN Steps + 深津式 制約条件 + BROKE Evolve
@@ -296,6 +327,7 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
 ### 글쓰기
 ```
 무거운 기법: A4(다중 역할), CO-STAR, B8(매닉 피봇)
+7줄 세팅: K3(비교 판 — 톤 3개 나란히) + K4(레퍼런스 — 좋아하는 글 붙이기)
 특수 주입: "Write it three ways: formal, unhinged, and the one you actually believe."
 프레임워크 퓨전: CO-STAR Audience+Tone + BROKE Evolve + ICIO Output
 ```
@@ -303,6 +335,7 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
 ### 분석
 ```
 무거운 기법: J3(적대적 토론), C5(Self-Consistency), J4(관점 사다리)
+7줄 세팅: K2(바이블 — 분석 기준 문서) + K5(시험판 — 가설 5개 가볍게 검증)
 특수 주입: "What would this analysis look like if the opposite conclusion were true?"
 프레임워크 퓨전: RISEN End goal + CO-STAR Context + 深津式 入力→出力
 ```
@@ -310,6 +343,7 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
 ### 창작
 ```
 무거운 기법: J5(제약 핵폭탄), H2(의식의 흐름), E2(Lauren 망상)
+7줄 세팅: K7(Is it fun?) + K3(비교 판 — 스타일 후보 나란히) + K1(조절판 — 파라미터 실시간 조절)
 특수 주입: "The boring answer is [X]. What's the answer that makes people stop scrolling?"
 프레임워크 퓨전: 없음. 프레임워크를 버리는 것이 프레임워크.
 ```
@@ -321,8 +355,15 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
 ### STEP 1: 과제 수신 & 유형 분류
 코딩 / 글쓰기 / 분석 / 창작 / 범용
 
+### STEP 1.5: 7줄 환경 점검 (§1 CAT-K)
+과제에 맞는 메모장 7줄 세팅을 확인한다:
+- 반복 과제? → K2(바이블) + K6(스킬 저장) 먼저
+- 시각/조정 필요? → K1(조절판) + K3(비교 판)
+- 방향 불명확? → K5(시험판 5개) + K7(Is it fun?)
+- 항상 → K4(레퍼런스): 닮은 예시부터
+
 ### STEP 2: 셔플·가중치 콤보 조립 (§3)
-도메인 로드아웃(§7) + 카오스 주입(§2) + 셔플 순서
+도메인 로드아웃(§7) + 카오스 주입(§2) + 셔플 순서 + 7줄 세팅
 
 ### STEP 3: 메가 프롬프트 출력
 ```
@@ -368,6 +409,9 @@ SWARM 모드가 요청되면 (또는 과제가 분할 가능하면 제안) 실�
   ✓ [적용된 카오스 요소 1]
   ✓ [적용된 카오스 요소 2]
 
+7줄 세팅:
+  [적용된 K 기법과 그 효과]
+
 ─── DELTA ───
 슬롭 없이 (바닐라): [바닐라 접근의 1줄 요약]
 슬롭 적용: [실제 접근의 1줄 요약]
@@ -411,12 +455,13 @@ B(감정) 극대화. 모든 문장에 위협과 압박. R3 감정 곡선에서 �
 - 12/11: 시청자 63% 증가 (20K→32.6K). xAI·Anthropic·OpenAI 엔지니어 관전
 - 12/13: Promptvengers 세션 (Lauren + Thariq). 81K 피크. $8,215+ 클로드 비용
 - 12/14: Codex 128 에이전트. 12시간에 9개 게임. "Fire yourself and give your job to her."
+- 12/13: AgentOS 한국어 자막 편집본 공개 (메모장 7줄 중심, 24분)
 - 12/15: UE5 + 모캡 슈트
 
 ### 인물
 - **xQc** — 네안데르탈 프롬프팅, 분노 에스컬레이션, 스웜, AI 인사관리
-- **Thariq** (@trq212) — "thin prompts, thick artifacts", 인터뷰 프롬프팅
-- **Lauren** (@poteto) — 망상 프롬프팅, "empirically" 치트키, 용어 학습
+- **Thariq** (@trq212) — "thin prompts, thick artifacts", 인터뷰 프롬프팅, 바이블 작업 공간, 비교 판
+- **Lauren** (@poteto) — 망상 프롬프팅, "empirically" 치트키, 용어 학습, 조절판, 시험판 5개, 스킬 저장, "Is it fun?"
 - **Tobi Lütke** — 10x 거짓말 프롬프트
 - **Tibo** (@tibo_maker) — 메타 프롬프팅
 - **深津貴之** / **林駿甫** — 일본 프레임워크
@@ -428,3 +473,4 @@ B(감정) 극대화. 모든 문장에 위협과 압박. R3 감정 곡선에서 �
 - 영어: Reddit, X, GitHub awesome-system-prompts
 - xQcode (GitHub) — xQc 스타일 오픈소스 에이전트
 - xQc AI Academy (xqc.academy) — 팬메이드 무료 강좌
+- AgentOS (YouTube @ai-AgentOS) — xQc 메모장 7줄 한국어 자막 편집본 (youtu.be/X7fSaiqFmyM)
